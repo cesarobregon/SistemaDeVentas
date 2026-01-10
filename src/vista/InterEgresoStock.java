@@ -14,13 +14,13 @@ import modelo.Producto;
  *
  * @author ediso
  */
-public class InterActualizarStock extends javax.swing.JInternalFrame {
+public class InterEgresoStock extends javax.swing.JInternalFrame {
 
     //variables
-    int idProducto = 0;
-    int cantidad = 0;
+    String idProducto = "";
+    int stockActual = 0;
 
-    public InterActualizarStock() {
+    public InterEgresoStock() {
         initComponents();
         setTitle("Actualizar Stock de los Productos");
         setSize(new Dimension(400, 300));
@@ -53,8 +53,8 @@ public class InterActualizarStock extends javax.swing.JInternalFrame {
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Actualizar Stock de Productos");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, -1, -1));
+        jLabel1.setText("Egreso de Mercaderia");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 20, -1, -1));
 
         jLabel2.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
@@ -91,6 +91,7 @@ public class InterActualizarStock extends javax.swing.JInternalFrame {
 
         jButton1.setBackground(new java.awt.Color(0, 255, 0));
         jButton1.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Actualizar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -126,7 +127,8 @@ public class InterActualizarStock extends javax.swing.JInternalFrame {
                         int stockNuevo = Integer.parseInt(txt_cantidad_nueva.getText().trim());
 
                         stockNuevo = stockActual + stockNuevo;
-                        producto.setCantidad(stockNuevo);
+                        producto.setStockActual(stockNuevo);
+                        
                         if (controlProducto.actualizarStock(producto, idProducto)) {
                             JOptionPane.showMessageDialog(null, "Stock Actualizado");
                             jComboBox_producto.setSelectedItem("Seleccione producto:");
@@ -196,9 +198,9 @@ public class InterActualizarStock extends javax.swing.JInternalFrame {
             ResultSet rs = st.executeQuery(sql);
 
             if (rs.next()) {
-                idProducto = rs.getInt("idProducto");
-                cantidad = rs.getInt("cantidad");
-                txt_cantidad_actual.setText(String.valueOf(cantidad));
+                idProducto = rs.getString("codigo");
+                stockActual = rs.getInt("stock_actual");
+                txt_cantidad_actual.setText(String.valueOf(stockActual));
             } else {
                 txt_cantidad_actual.setText("");
             }

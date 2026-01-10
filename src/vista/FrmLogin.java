@@ -15,6 +15,8 @@ public class FrmLogin extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmLogin.class.getName());
 
+    private int idUsuario;
+    
     public FrmLogin() {
         initComponents();
         this.setResizable(false);

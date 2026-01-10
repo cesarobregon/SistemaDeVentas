@@ -27,8 +27,11 @@ import modelo.Producto;
  */
 public class InterGestionarProductos extends javax.swing.JInternalFrame {
 
-    private long idProducto;
+    private String idProducto = "";
     int obtenerIdCategoriaCombo = 0;
+    int idProv = 0;
+    String nombreProv = "";
+    String apeProv = "";
 
     public InterGestionarProductos() {
         initComponents();
@@ -37,8 +40,7 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         //Cargar tabla
         this.CargarTablaProductos();
         this.CargarComboCategoria();
-
-        
+        this.cargarComboProvedor();
         this.repaint();
 
     }
@@ -92,26 +94,27 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
         jLabel25 = new javax.swing.JLabel();
-        txt_codigo1 = new javax.swing.JTextField();
-        txt_nombre1 = new javax.swing.JTextField();
-        txt_descripcion1 = new javax.swing.JTextField();
-        txt_marca3 = new javax.swing.JTextField();
-        txt_marca1 = new javax.swing.JTextField();
-        txt_codigo2 = new javax.swing.JTextField();
-        txt_nombre2 = new javax.swing.JTextField();
-        txt_descripcion2 = new javax.swing.JTextField();
-        txt_marca2 = new javax.swing.JTextField();
+        txtCostoLista = new javax.swing.JTextField();
+        txtBonificacion = new javax.swing.JTextField();
+        txtCostoNeto = new javax.swing.JTextField();
+        txtCostoNetoXUnidad = new javax.swing.JTextField();
+        txtGanancia = new javax.swing.JTextField();
+        txtRentas = new javax.swing.JTextField();
+        txtOtroImp = new javax.swing.JTextField();
+        txtPrecioXUnidad = new javax.swing.JTextField();
         jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
         jLabel24 = new javax.swing.JLabel();
         jLabel26 = new javax.swing.JLabel();
         jLabel27 = new javax.swing.JLabel();
+        txtEstado = new javax.swing.JTextField();
+        jLabel28 = new javax.swing.JLabel();
 
         setClosable(true);
         setIconifiable(true);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jLabel1.setBackground(new java.awt.Color(0, 0, 0));
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 0));
         jLabel1.setText("Administrar Productos");
@@ -144,6 +147,7 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
 
         jButton_actualizar.setBackground(new java.awt.Color(51, 204, 0));
         jButton_actualizar.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jButton_actualizar.setForeground(new java.awt.Color(0, 0, 0));
         jButton_actualizar.setText("Actualizar");
         jButton_actualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -160,7 +164,7 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
                 jButton_eliminarActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton_eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 90, -1));
+        jPanel2.add(jButton_eliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 100, -1));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 50, 130, 190));
 
@@ -168,7 +172,9 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         jPanel3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jLabel2.setBackground(new java.awt.Color(0, 0, 0));
         jLabel2.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("Nombre:");
         jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 90, -1));
@@ -176,22 +182,30 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         txt_nombre.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         jPanel3.add(txt_nombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 40, 170, -1));
 
+        jLabel4.setBackground(new java.awt.Color(0, 0, 0));
         jLabel4.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel4.setText("Precio:");
         jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 10, 90, -1));
 
+        jLabel5.setBackground(new java.awt.Color(0, 0, 0));
         jLabel5.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel5.setText("Descripcion:");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 100, -1));
 
+        jLabel6.setBackground(new java.awt.Color(0, 0, 0));
         jLabel6.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel6.setText("IVA:");
         jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 100, 80, -1));
 
+        jLabel7.setBackground(new java.awt.Color(0, 0, 0));
         jLabel7.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel7.setText("Categoria:");
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 40, 90, -1));
@@ -218,7 +232,9 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         });
         jPanel3.add(txt_codigo, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 10, 170, -1));
 
+        jLabel14.setBackground(new java.awt.Color(0, 0, 0));
         jLabel14.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel14.setForeground(new java.awt.Color(0, 0, 0));
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel14.setText("Codigo:");
         jPanel3.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
@@ -231,7 +247,9 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         });
         jPanel3.add(txt_marca, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 100, 170, -1));
 
+        jLabel10.setBackground(new java.awt.Color(0, 0, 0));
         jLabel10.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel10.setText("Marca:");
         jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 90, -1));
@@ -244,12 +262,16 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         });
         jPanel3.add(txt_StockInicial, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 70, 170, -1));
 
+        jLabel8.setBackground(new java.awt.Color(0, 0, 0));
         jLabel8.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel8.setText("Stock Actual:");
         jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 70, 110, -1));
 
+        jLabel9.setBackground(new java.awt.Color(0, 0, 0));
         jLabel9.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel9.setText("Stock Minimo:");
         jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 100, 110, -1));
@@ -262,7 +284,9 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         });
         jPanel3.add(txt_stockMinimo, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 100, 170, -1));
 
+        jLabel11.setBackground(new java.awt.Color(0, 0, 0));
         jLabel11.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(0, 0, 0));
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel11.setText("Unidad de Venta:");
         jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 10, 120, -1));
@@ -276,19 +300,25 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         });
         jPanel3.add(jComboBox_unidadVenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 130, -1));
 
+        jLabel12.setBackground(new java.awt.Color(0, 0, 0));
         jLabel12.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(0, 0, 0));
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel12.setText("PLU:");
         jPanel3.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 40, 60, -1));
         jPanel3.add(jcheck_plu, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 40, -1, -1));
 
+        jLabel13.setBackground(new java.awt.Color(0, 0, 0));
         jLabel13.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel13.setForeground(new java.awt.Color(0, 0, 0));
         jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel13.setText("Pesable:");
         jPanel3.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 40, 80, -1));
         jPanel3.add(jcheck_pesable, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 40, -1, -1));
 
+        jLabel15.setBackground(new java.awt.Color(0, 0, 0));
         jLabel15.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel15.setForeground(new java.awt.Color(0, 0, 0));
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel15.setText("Proveedor:");
         jPanel3.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 70, 80, -1));
@@ -302,135 +332,157 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         });
         jPanel3.add(jComboBox_prov, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 70, 160, -1));
 
+        jLabel16.setBackground(new java.awt.Color(0, 0, 0));
         jLabel16.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(0, 0, 0));
         jLabel16.setText("Costos");
         jPanel3.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 140, -1, -1));
 
+        jLabel17.setBackground(new java.awt.Color(0, 0, 0));
         jLabel17.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel17.setForeground(new java.awt.Color(0, 0, 0));
         jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel17.setText("Costo de Lista");
         jPanel3.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 170, 110, -1));
 
+        jLabel18.setBackground(new java.awt.Color(0, 0, 0));
         jLabel18.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel18.setText("Bonificacion");
         jPanel3.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 200, 90, -1));
 
+        jLabel19.setBackground(new java.awt.Color(0, 0, 0));
         jLabel19.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(0, 0, 0));
         jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel19.setText("Costo Neto");
         jPanel3.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 230, 90, -1));
 
+        jLabel20.setBackground(new java.awt.Color(0, 0, 0));
         jLabel20.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel20.setForeground(new java.awt.Color(0, 0, 0));
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel20.setText("Costo Neto x Unidad");
         jPanel3.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, 150, -1));
 
         jLabel25.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel25.setForeground(new java.awt.Color(0, 0, 0));
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel25.setText("Ganancia");
         jPanel3.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 290, 70, -1));
 
-        txt_codigo1.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_codigo1.addActionListener(new java.awt.event.ActionListener() {
+        txtCostoLista.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtCostoLista.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_codigo1ActionPerformed(evt);
+                txtCostoListaActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_codigo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 170, 100, -1));
+        jPanel3.add(txtCostoLista, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 170, 100, -1));
 
-        txt_nombre1.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_nombre1.addActionListener(new java.awt.event.ActionListener() {
+        txtBonificacion.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtBonificacion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_nombre1ActionPerformed(evt);
+                txtBonificacionActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_nombre1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 200, 100, -1));
+        jPanel3.add(txtBonificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 200, 100, -1));
 
-        txt_descripcion1.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_descripcion1.addActionListener(new java.awt.event.ActionListener() {
+        txtCostoNeto.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtCostoNeto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_descripcion1ActionPerformed(evt);
+                txtCostoNetoActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_descripcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 230, 100, -1));
+        jPanel3.add(txtCostoNeto, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 230, 100, -1));
 
-        txt_marca3.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_marca3.addActionListener(new java.awt.event.ActionListener() {
+        txtCostoNetoXUnidad.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtCostoNetoXUnidad.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_marca3ActionPerformed(evt);
+                txtCostoNetoXUnidadActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_marca3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 260, 100, -1));
+        jPanel3.add(txtCostoNetoXUnidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 260, 100, -1));
 
-        txt_marca1.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_marca1.addActionListener(new java.awt.event.ActionListener() {
+        txtGanancia.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtGanancia.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_marca1ActionPerformed(evt);
+                txtGananciaActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_marca1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 290, 100, -1));
+        jPanel3.add(txtGanancia, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 290, 100, -1));
 
-        txt_codigo2.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_codigo2.addActionListener(new java.awt.event.ActionListener() {
+        txtRentas.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtRentas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_codigo2ActionPerformed(evt);
+                txtRentasActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_codigo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 170, 100, -1));
+        jPanel3.add(txtRentas, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 200, 100, -1));
 
-        txt_nombre2.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_nombre2.addActionListener(new java.awt.event.ActionListener() {
+        txtOtroImp.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtOtroImp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_nombre2ActionPerformed(evt);
+                txtOtroImpActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_nombre2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 200, 100, -1));
+        jPanel3.add(txtOtroImp, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 230, 100, -1));
 
-        txt_descripcion2.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_descripcion2.addActionListener(new java.awt.event.ActionListener() {
+        txtPrecioXUnidad.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtPrecioXUnidad.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_descripcion2ActionPerformed(evt);
+                txtPrecioXUnidadActionPerformed(evt);
             }
         });
-        jPanel3.add(txt_descripcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 230, 100, -1));
+        jPanel3.add(txtPrecioXUnidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 260, 100, -1));
 
-        txt_marca2.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
-        txt_marca2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txt_marca2ActionPerformed(evt);
-            }
-        });
-        jPanel3.add(txt_marca2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 260, 100, -1));
-
+        jLabel21.setBackground(new java.awt.Color(0, 0, 0));
         jLabel21.setFont(new java.awt.Font("Liberation Sans", 1, 18)); // NOI18N
+        jLabel21.setForeground(new java.awt.Color(0, 0, 0));
         jLabel21.setText("Impuestos");
         jPanel3.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 140, -1, -1));
 
-        jLabel22.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
-        jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        jLabel22.setText("IVA");
-        jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 170, 30, -1));
-
+        jLabel23.setBackground(new java.awt.Color(0, 0, 0));
         jLabel23.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel23.setForeground(new java.awt.Color(0, 0, 0));
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel23.setText("Rentas");
         jPanel3.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 200, 60, -1));
 
+        jLabel24.setBackground(new java.awt.Color(0, 0, 0));
         jLabel24.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel24.setForeground(new java.awt.Color(0, 0, 0));
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel24.setText("Otro Impuesto");
         jPanel3.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 230, 110, -1));
 
+        jLabel26.setBackground(new java.awt.Color(0, 0, 0));
         jLabel26.setFont(new java.awt.Font("Liberation Sans", 1, 12)); // NOI18N
+        jLabel26.setForeground(new java.awt.Color(0, 0, 0));
         jLabel26.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel26.setText("Precios de venta");
         jPanel3.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 260, 100, 20));
 
         jLabel27.setFont(new java.awt.Font("Liberation Sans", 1, 12)); // NOI18N
+        jLabel27.setForeground(new java.awt.Color(0, 0, 0));
         jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel27.setText("x unidad");
         jPanel3.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 280, 60, -1));
+
+        txtEstado.setFont(new java.awt.Font("Liberation Sans", 0, 12)); // NOI18N
+        txtEstado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtEstadoActionPerformed(evt);
+            }
+        });
+        jPanel3.add(txtEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 200, 100, -1));
+
+        jLabel28.setBackground(new java.awt.Color(0, 0, 0));
+        jLabel28.setFont(new java.awt.Font("Liberation Sans", 1, 14)); // NOI18N
+        jLabel28.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel28.setText("Estado");
+        jPanel3.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 200, 60, -1));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 250, 870, 330));
 
@@ -441,10 +493,29 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
 
         Producto producto = new Producto();
         Ctrl_Producto controlProducto = new Ctrl_Producto();
-        String iva = "";
-        String categoria = "";
-        iva = jComboBox_iva.getSelectedItem().toString().trim();
-        categoria = jComboBox_categoria.getSelectedItem().toString().trim();
+        String codigo = txt_codigo.getText().trim();
+        String nombre = txt_nombre.getText().trim();
+        String descripcion = txt_descripcion.getText().trim();
+        String marca = txt_marca.getText().trim();
+        String categoria = (String) jComboBox_categoria.getSelectedItem();
+        String precio = txt_precio.getText().trim();
+        String unidadVenta = jComboBox_unidadVenta.getSelectedItem().toString().trim();
+        String plu = jcheck_plu.getText().trim();
+        String pesable = jcheck_pesable.getText().trim();
+        String proveedor = jComboBox_prov.getSelectedItem().toString().trim();
+        int idproveedor = Character.getNumericValue(proveedor.charAt(0));
+        String iva = jComboBox_unidadVenta.getSelectedItem().toString().trim();
+        String stockActual = txt_StockInicial.getText().trim();
+        String stockMinimo = txt_stockMinimo.getText().trim();
+        String costoLista = txtCostoLista.getText().trim();
+        String bonificacion = txtBonificacion.getText().trim();
+        String costoNeto = txtCostoNeto.getText().trim();
+        String costoxunidad = txtCostoNetoXUnidad.getText().trim();
+        String ganancia = txtGanancia.getText().trim();
+        String rentas = txtRentas.getText().trim();
+        String otroimpuesto = txtOtroImp.getText().trim();
+        String precioxunidad = txtPrecioXUnidad.getText().trim();
+        String estado = txtEstado.getText().trim();
 
         //validar campos
         if (txt_nombre.getText().isEmpty() || txt_StockInicial.getText().isEmpty() || txt_precio.getText().isEmpty()) {
@@ -456,59 +527,140 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
                 if (categoria.equalsIgnoreCase("Seleccione categoria:")) {
                     JOptionPane.showMessageDialog(null, "Seleccione categoria");
                 } else {
+
                     try {
-                        producto.setNombre(txt_nombre.getText().trim());
-                        producto.setCantidad(Integer.parseInt(txt_StockInicial.getText().trim()));
-                        String precioTXT = "";
+
+                        producto.setNombre(nombre);
+                        producto.setDescripcion(descripcion);
+                        producto.setMarca(marca);
+                        this.IdCategoria();
+                        producto.setCategoria(obtenerIdCategoriaCombo);
+
+                        String precioTxt = "";
                         double Precio = 0.0;
-                        precioTXT = txt_precio.getText().trim();
+                        precioTxt = txt_precio.getText().trim();
+                        //si el usuario ingresa "," como punto decimal
+                        //lo transformamos a "."
                         boolean aux = false;
-                        /*
-                            *Si el usuario ingresa , (coma) como punto decimal,
-                            lo transformamos a punto (.)
-                         */
-                        for (int i = 0; i < precioTXT.length(); i++) {
-                            if (precioTXT.charAt(i) == ',') {
-                                String precioNuevo = precioTXT.replace(",", ".");
+                        for (int i = 0; i < precioTxt.length(); i++) {
+                            if (precioTxt.charAt(i) == ',') {
+                                String precioNuevo = precioTxt.replace(",", ".");
                                 Precio = Double.parseDouble(precioNuevo);
                                 aux = true;
                             }
                         }
                         //evaluar la condicion
-                        if (aux == true) {
+                        if (aux) {
                             producto.setPrecio(Precio);
                         } else {
-                            Precio = Double.parseDouble(precioTXT);
+                            Precio = Double.parseDouble(precioTxt);
                             producto.setPrecio(Precio);
                         }
 
-                        producto.setDescripcion(txt_descripcion.getText().trim());
-                        //Porcentaje IVA
-                        if (iva.equalsIgnoreCase("No grava iva")) {
+                        producto.setUnidadVenta(unidadVenta);
+                        if (plu.isEmpty()) {
+                            producto.setPlu(0);
+                        } else {
+                            producto.setPlu(1);
+                        }
+
+                        if (pesable.isEmpty()) {
+                            producto.setPesable(0);
+                        } else {
+                            producto.setPesable(1);
+                        }
+
+                        producto.setProveedor(idproveedor);
+
+                        //porcentaje iva
+                        if (iva.equalsIgnoreCase("Sin IVA")) {
                             producto.setPorcentajeIva(0);
                         } else if (iva.equalsIgnoreCase("12%")) {
                             producto.setPorcentajeIva(12);
-                        } else if (iva.equalsIgnoreCase("14%")) {
+                        } else if (iva.equalsIgnoreCase("12%")) {
                             producto.setPorcentajeIva(14);
                         }
 
-                        //idcategoria - cargar metodo que obtiene el id de categoria
-                        this.IdCategoria();
-                        producto.setIdCategoria(obtenerIdCategoriaCombo);
+                        producto.setStockActual(Integer.parseInt(txt_StockInicial.getText().trim()));
+                        producto.setStockMinimo(Integer.parseInt(txt_stockMinimo.getText().trim()));
+                        producto.setCostoLista(Double.parseDouble(costoLista));
+                        producto.setBonificacion(bonificacion);
+                        producto.setCostoNeto(Double.parseDouble(costoNeto));
+                        producto.setCostoxunidad(Double.parseDouble(costoxunidad));
+                        producto.setGanancia(Double.parseDouble(ganancia));
+                        producto.setRentas(rentas);
+                        producto.setOtroImpuesto(otroimpuesto);
+                        producto.setPrecioxunidad(Double.parseDouble(precioxunidad));
                         producto.setEstado(1);
 
-                        if (controlProducto.actualizar(producto, idProducto)) {
+                        if (controlProducto.actualizar(producto, codigo)) {
                             JOptionPane.showMessageDialog(null, "Registro Actualizado");
                             this.CargarComboCategoria();
                             this.CargarTablaProductos();
                             this.jComboBox_iva.setSelectedItem("Seleccione iva:");
                             this.Limpiar();
                         } else {
-                            JOptionPane.showMessageDialog(null, "Error al Actualizar");
+                            JOptionPane.showMessageDialog(null, "Error al actualizar el producto-");
                         }
+
                     } catch (HeadlessException | NumberFormatException e) {
                         System.out.println("Error en: " + e);
                     }
+
+//                    try {
+//                        
+//                        producto.setNombre(txt_nombre.getText().trim());
+//                        producto.setStockActual(Integer.parseInt(txt_StockInicial.getText().trim()));
+//                        String precioTXT = "";
+//                        double Precio = 0.0;
+//                        precioTXT = txt_precio.getText().trim();
+//                        boolean aux = false;
+//                        /*
+//                            *Si el usuario ingresa , (coma) como punto decimal,
+//                            lo transformamos a punto (.)
+//                         */
+//                        for (int i = 0; i < precioTXT.length(); i++) {
+//                            if (precioTXT.charAt(i) == ',') {
+//                                String precioNuevo = precioTXT.replace(",", ".");
+//                                Precio = Double.parseDouble(precioNuevo);
+//                                aux = true;
+//                            }
+//                        }
+//                        //evaluar la condicion
+//                        if (aux == true) {
+//                            producto.setPrecio(Precio);
+//                        } else {
+//                            Precio = Double.parseDouble(precioTXT);
+//                            producto.setPrecio(Precio);
+//                        }
+//
+//                        producto.setDescripcion(txt_descripcion.getText().trim());
+//                        //Porcentaje IVA
+//                        if (iva.equalsIgnoreCase("No grava iva")) {
+//                            producto.setPorcentajeIva(0);
+//                        } else if (iva.equalsIgnoreCase("12%")) {
+//                            producto.setPorcentajeIva(12);
+//                        } else if (iva.equalsIgnoreCase("14%")) {
+//                            producto.setPorcentajeIva(14);
+//                        }
+//
+//                        //idcategoria - cargar metodo que obtiene el id de categoria
+//                        this.IdCategoria();
+//                        producto.setCategoria(obtenerIdCategoriaCombo);
+//                        producto.setEstado(1);
+//
+//                        if (controlProducto.actualizar(producto, idProducto)) {
+//                            JOptionPane.showMessageDialog(null, "Registro Actualizado");
+//                            this.CargarComboCategoria();
+//                            this.CargarTablaProductos();
+//                            this.jComboBox_iva.setSelectedItem("Seleccione iva:");
+//                            this.Limpiar();
+//                        } else {
+//                            JOptionPane.showMessageDialog(null, "Error al Actualizar");
+//                        }
+//                    } catch (HeadlessException | NumberFormatException e) {
+//                        System.out.println("Error en: " + e);
+//                    }
                 }
             }
         }
@@ -517,7 +669,7 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
 
     private void jButton_eliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_eliminarActionPerformed
         Ctrl_Producto controlProducto = new Ctrl_Producto();
-        if (idProducto == 0) {
+        if ("".equals(idProducto)) {
             JOptionPane.showMessageDialog(null, "¡Seleccione un Producto!");
         } else {
             if (!controlProducto.eliminar(idProducto)) {
@@ -555,41 +707,41 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jComboBox_provActionPerformed
 
-    private void txt_codigo1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_codigo1ActionPerformed
+    private void txtCostoListaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCostoListaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_codigo1ActionPerformed
+    }//GEN-LAST:event_txtCostoListaActionPerformed
 
-    private void txt_nombre1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_nombre1ActionPerformed
+    private void txtBonificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBonificacionActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_nombre1ActionPerformed
+    }//GEN-LAST:event_txtBonificacionActionPerformed
 
-    private void txt_descripcion1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_descripcion1ActionPerformed
+    private void txtCostoNetoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCostoNetoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_descripcion1ActionPerformed
+    }//GEN-LAST:event_txtCostoNetoActionPerformed
 
-    private void txt_marca3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_marca3ActionPerformed
+    private void txtCostoNetoXUnidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCostoNetoXUnidadActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_marca3ActionPerformed
+    }//GEN-LAST:event_txtCostoNetoXUnidadActionPerformed
 
-    private void txt_marca1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_marca1ActionPerformed
+    private void txtGananciaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtGananciaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_marca1ActionPerformed
+    }//GEN-LAST:event_txtGananciaActionPerformed
 
-    private void txt_codigo2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_codigo2ActionPerformed
+    private void txtRentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRentasActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_codigo2ActionPerformed
+    }//GEN-LAST:event_txtRentasActionPerformed
 
-    private void txt_nombre2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_nombre2ActionPerformed
+    private void txtOtroImpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtOtroImpActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_nombre2ActionPerformed
+    }//GEN-LAST:event_txtOtroImpActionPerformed
 
-    private void txt_descripcion2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_descripcion2ActionPerformed
+    private void txtPrecioXUnidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPrecioXUnidadActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_descripcion2ActionPerformed
+    }//GEN-LAST:event_txtPrecioXUnidadActionPerformed
 
-    private void txt_marca2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_marca2ActionPerformed
+    private void txtEstadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEstadoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txt_marca2ActionPerformed
+    }//GEN-LAST:event_txtEstadoActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -613,12 +765,12 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -632,20 +784,20 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
     public static javax.swing.JTable jTable_productos;
     private javax.swing.JCheckBox jcheck_pesable;
     private javax.swing.JCheckBox jcheck_plu;
+    private javax.swing.JTextField txtBonificacion;
+    private javax.swing.JTextField txtCostoLista;
+    private javax.swing.JTextField txtCostoNeto;
+    private javax.swing.JTextField txtCostoNetoXUnidad;
+    private javax.swing.JTextField txtEstado;
+    private javax.swing.JTextField txtGanancia;
+    private javax.swing.JTextField txtOtroImp;
+    private javax.swing.JTextField txtPrecioXUnidad;
+    private javax.swing.JTextField txtRentas;
     private javax.swing.JTextField txt_StockInicial;
     private javax.swing.JTextField txt_codigo;
-    private javax.swing.JTextField txt_codigo1;
-    private javax.swing.JTextField txt_codigo2;
     private javax.swing.JTextField txt_descripcion;
-    private javax.swing.JTextField txt_descripcion1;
-    private javax.swing.JTextField txt_descripcion2;
     private javax.swing.JTextField txt_marca;
-    private javax.swing.JTextField txt_marca1;
-    private javax.swing.JTextField txt_marca2;
-    private javax.swing.JTextField txt_marca3;
     private javax.swing.JTextField txt_nombre;
-    private javax.swing.JTextField txt_nombre1;
-    private javax.swing.JTextField txt_nombre2;
     private javax.swing.JTextField txt_precio;
     private javax.swing.JTextField txt_stockMinimo;
     // End of variables declaration//GEN-END:variables
@@ -702,7 +854,9 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
     private void CargarTablaProductos() {
         Connection con = Conexion.conectar();
         DefaultTableModel model = new DefaultTableModel();
-        String sql = "select p.idProducto, p.nombre, p.cantidad, p.precio, p.descripcion, p.porcentajeIva, c.descripcion, p.estado from tb_producto As p, tb_categoria As c where p.idCategoria = c.idCategoria;";
+        String sql = "select p.codigo, p.nombre, p.descripcion, "
+                + "p.marca, p.precio, p.porcentajeIva, p.estado, c.descripcion "
+                + "from tb_producto As p, tb_categoria As c where p.idCategoria = c.idCategoria;";
         Statement st;
         try {
             st = con.createStatement();
@@ -710,13 +864,12 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
             InterGestionarProductos.jTable_productos = new JTable(model);
             InterGestionarProductos.jScrollPane1.setViewportView(InterGestionarProductos.jTable_productos);
 
-            model.addColumn("N°");//ID
+            model.addColumn("Cod");//ID
             model.addColumn("nombre");
-            model.addColumn("cantidad");
-            model.addColumn("precio");
             model.addColumn("descripcion");
-            model.addColumn("Iva");
-            model.addColumn("Categoria");
+            model.addColumn("marca");
+            model.addColumn("precio");
+            model.addColumn("porcentajeIva");
             model.addColumn("estado");
 
             while (rs.next()) {
@@ -750,13 +903,72 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
                 int columna_point = 0;
 
                 if (fila_point > -1) {
-                    idProducto = (long) model.getValueAt(fila_point, columna_point);
+                    idProducto = (String) model.getValueAt(fila_point, columna_point);
 
                     EnviarDatosProductoSeleccionado(idProducto);//metodo
                 }
             }
         });
     }
+
+//    private void CargarTablaProductos() {
+//        Connection con = Conexion.conectar();
+//        DefaultTableModel model = new DefaultTableModel();
+//        String sql = "select p.idProducto, p.nombre, p.cantidad, p.precio, p.descripcion, p.porcentajeIva, c.descripcion, p.estado from tb_producto As p, tb_categoria As c where p.idCategoria = c.idCategoria;";
+//        Statement st;
+//        try {
+//            st = con.createStatement();
+//            ResultSet rs = st.executeQuery(sql);
+//            InterGestionarProductos.jTable_productos = new JTable(model);
+//            InterGestionarProductos.jScrollPane1.setViewportView(InterGestionarProductos.jTable_productos);
+//
+//            model.addColumn("N°");//ID
+//            model.addColumn("nombre");
+//            model.addColumn("cantidad");
+//            model.addColumn("precio");
+//            model.addColumn("descripcion");
+//            model.addColumn("Iva");
+//            model.addColumn("Categoria");
+//            model.addColumn("estado");
+//
+//            while (rs.next()) {
+//
+//                precio = rs.getDouble("precio");
+//                porcentajeIva = rs.getInt("porcentajeIva");
+//
+//                Object fila[] = new Object[8];
+//                for (int i = 0; i < 8; i++) {
+//
+//                    if (i == 5) {
+//                        this.calcularIva(precio, porcentajeIva);//metodo
+//                        fila[i] = IVA;
+//                        rs.getObject(i + 1);
+//                    } else {
+//                        fila[i] = rs.getObject(i + 1);
+//                    }
+//                }
+//                model.addRow(fila);
+//            }
+//            con.close();
+//        } catch (SQLException e) {
+//            System.out.println("Error al llenar la tabla productos: " + e);
+//        }
+//        //evento para obtener campo al cual el usuario da click
+//        //y obtener la interfaz que mostrara la informacion general
+//        jTable_productos.addMouseListener(new MouseAdapter() {
+//            @Override
+//            public void mouseClicked(MouseEvent e) {
+//                int fila_point = jTable_productos.rowAtPoint(e.getPoint());
+//                int columna_point = 0;
+//
+//                if (fila_point > -1) {
+//                    idProducto = (String) model.getValueAt(fila_point, columna_point);
+//
+//                    EnviarDatosProductoSeleccionado(idProducto);//metodo
+//                }
+//            }
+//        });
+//    }
 
     /*
      * **************************************************
@@ -788,17 +1000,26 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
      * Metodo que envia datos seleccionados
      * **************************************************
      */
-    private void EnviarDatosProductoSeleccionado(long idProducto) {
+    private void EnviarDatosProductoSeleccionado(String idProducto) {
         try {
             Connection con = Conexion.conectar();
             PreparedStatement pst = con.prepareStatement(
-                    "select * from tb_producto where idProducto = '" + idProducto + "'");
+                    "select * from tb_producto where codigo = '" + idProducto + "'");
             ResultSet rs = pst.executeQuery();
             if (rs.next()) {
+                txt_codigo.setText(rs.getString("codigo"));
                 txt_nombre.setText(rs.getString("nombre"));
-                txt_StockInicial.setText(rs.getString("cantidad"));
-                txt_precio.setText(rs.getString("precio"));
                 txt_descripcion.setText(rs.getString("descripcion"));
+                txt_marca.setText(rs.getString("marca"));
+                txt_precio.setText(rs.getString("precio"));
+                int idCate = rs.getInt("idCategoria");
+                jComboBox_categoria.setSelectedItem(relacionarCategoria(idCate));
+                txt_StockInicial.setText(rs.getString("stock_actual"));
+                txt_stockMinimo.setText(rs.getString("stock_minimo"));
+                jComboBox_unidadVenta.setSelectedItem(rs.getString("unidad_venta"));
+//                txt_codigo.setText(rs.getString("codigo")); plu
+//                txt_codigo.setText(rs.getString("codigo")); pesable
+                jComboBox_prov.setSelectedItem(rs.getString("proveedor"));
                 int iva = rs.getInt("porcentajeIva");
                 switch (iva) {
                     case 0:
@@ -814,8 +1035,16 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
                         jComboBox_iva.setSelectedItem("Seleccione iva:");
                         break;
                 }
-                int idCate = rs.getInt("idCategoria");
-                jComboBox_categoria.setSelectedItem(relacionarCategoria(idCate));
+                txtCostoLista.setText(rs.getString("costo_lista"));
+                txtBonificacion.setText(rs.getString("bonificacion"));
+                txtCostoNeto.setText(rs.getString("costo_neto"));
+                txtCostoNetoXUnidad.setText(rs.getString("costo_netoxunidad"));
+                txtGanancia.setText(rs.getString("ganancia"));
+                txtRentas.setText(rs.getString("rentas"));
+                txtOtroImp.setText(rs.getString("otro_impuesto"));
+                txtPrecioXUnidad.setText(rs.getString("precioxunidad"));
+                txtEstado.setText(rs.getString("estado"));
+
             }
             con.close();
         } catch (SQLException e) {
@@ -865,5 +1094,30 @@ public class InterGestionarProductos extends javax.swing.JInternalFrame {
             System.out.println("Error al obener id categoria");
         }
         return obtenerIdCategoriaCombo;
+    }
+    
+    //metodo para cargar proveedores
+    private void cargarComboProvedor() {
+        Connection cn = conexion.Conexion.conectar();
+        String sql = "select * from tb_proveedor";
+
+        Statement st;
+        try {
+            st = cn.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+            jComboBox_prov.removeAllItems();
+            jComboBox_prov.addItem("Seleccione un Proovedor:");
+            while (rs.next()) {
+                idProv = rs.getInt("idProveedor");
+                nombreProv = rs.getString("nombre");
+                apeProv = rs.getString("apellido");
+                jComboBox_prov.addItem(idProv + ", " + nombreProv + " " + apeProv);
+            }
+            cn.close();
+
+        } catch (SQLException e) {
+            System.out.println("Error al cargar Proveedor: " + e);
+        }
+
     }
 }

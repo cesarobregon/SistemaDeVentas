@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo;
 
 /**
@@ -16,17 +12,19 @@ public class Caja {
     private String fecha_cierre;
     private double monto_final;
     private String observaciones;
-    private int usuario_id;
+    private String usuario_apertura;
+    private String usuario_cierre;
     private int estado;
 
-    public Caja(int id, String fecha_apertura, double monto_inicial, String fecha_cierre, double monto_final, String observaciones, int usuario_id, int estado) {
+    public Caja(int id, String fecha_apertura, double monto_inicial, String fecha_cierre, double monto_final, String observaciones, String usuario_apertura, String usuario_cierre, int estado) {
         this.id = id;
         this.fecha_apertura = fecha_apertura;
         this.monto_inicial = monto_inicial;
         this.fecha_cierre = fecha_cierre;
         this.monto_final = monto_final;
         this.observaciones = observaciones;
-        this.usuario_id = usuario_id;
+        this.usuario_apertura = usuario_apertura;
+        this.usuario_cierre = usuario_cierre;
         this.estado = estado;
     }
 
@@ -37,7 +35,8 @@ public class Caja {
         this.fecha_cierre = "";
         this.monto_final = 0;
         this.observaciones = "";
-        this.usuario_id = 0;
+        this.usuario_apertura = "";
+        this.usuario_cierre = "";
         this.estado = 0;
     }
     public int getId() {
@@ -88,14 +87,22 @@ public class Caja {
         this.observaciones = observaciones;
     }
 
-    public int getUsuario_id() {
-        return usuario_id;
+    public String getUsuario_apertura() {
+        return usuario_apertura;
     }
 
-    public void setUsuario_id(int usuario_id) {
-        this.usuario_id = usuario_id;
+    public void setUsuario_apertura(String usuario_apertura) {
+        this.usuario_apertura = usuario_apertura;
     }
 
+    public String getUsuario_cierre() {
+        return usuario_cierre;
+    }
+
+    public void setUsuario_cierre(String usuario_cierre) {
+        this.usuario_cierre = usuario_cierre;
+    }
+    
     public int getEstado() {
         return estado;
     }
@@ -103,8 +110,5 @@ public class Caja {
     public void setEstado(int estado) {
         this.estado = estado;
     }
-    
-    
-    
     
 }

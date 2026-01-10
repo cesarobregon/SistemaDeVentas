@@ -63,7 +63,7 @@ public class Ctrl_RegistrarVenta {
             PreparedStatement consulta = cn.prepareStatement("insert into tb_detalle_venta values(?,?,?,?,?,?,?,?,?,?)");
             consulta.setInt(1, 0);//id
             consulta.setInt(2, idCabeceraRegistrada);
-            consulta.setInt(3, objeto.getIdProducto());
+            consulta.setLong(3, objeto.getIdProducto());
             consulta.setInt(4, objeto.getCantidad());
             consulta.setDouble(5, objeto.getPrecioUnitario());
             consulta.setDouble(6, objeto.getSubTotal());

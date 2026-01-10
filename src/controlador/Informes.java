@@ -328,5 +328,155 @@ public class Informes {
             System.out.println("Error 3 en: " + ex);
         }
     }
+    
+    
+    public void InformeCajas() {
+        Document documento = new Document();
+        //cargar la fecha actual
+        Date date = new Date();
+        fechaActual = new SimpleDateFormat("yyyy/MM/dd").format(date);
+        //cambiar el formato de la fecha de / a _
+        String fechaNueva = "";
+        for (int i = 0; i < fechaActual.length(); i++) {
+            if (fechaActual.charAt(i) == '/') {
+                fechaNueva = fechaActual.replace("/", "_");
+            }
+        }
+        String nombreArchivo = fechaNueva + "-Informe_Cajas.pdf";
+        try {
+            File desktop = FileSystemView.getFileSystemView().getHomeDirectory();
+            PdfWriter.getInstance(documento, new FileOutputStream(new File(desktop, nombreArchivo)));
+//            Image header = Image.getInstance("src/img/header1.jpg");
+//            header.scaleToFit(650, 1000);
+//            header.setAlignment(Chunk.ALIGN_CENTER);
+            //formato al texto
+            Paragraph parrafo = new Paragraph();
+            parrafo.setAlignment(Paragraph.ALIGN_CENTER);
+            parrafo.setFont(FontFactory.getFont("Tahoma", 18, Font.BOLD, BaseColor.DARK_GRAY));
+            parrafo.add("Informe de Cajas \n\n");
+
+            documento.open();
+            //agregamos los datos
+//            documento.add(header);
+            documento.add(parrafo);
+
+            PdfPTable tabla = new PdfPTable(5);
+            tabla.addCell("Caja N°");
+            tabla.addCell("fecha_apertura");
+            tabla.addCell("fecha_cierre");
+            tabla.addCell("monto_inicial");
+            tabla.addCell("monto_final");
+            tabla.addCell("usuario_apertura");
+            tabla.addCell("usuario_cierre");
+
+            try {
+                Connection cn = Conexion.conectar();
+                PreparedStatement pst = cn.prepareStatement(
+                        "select * from tb_caja");
+                ResultSet rs = pst.executeQuery();
+                if (rs.next()) {
+                    do {
+                        tabla.addCell(rs.getString(1));
+                        tabla.addCell(rs.getString(2));
+                        tabla.addCell(rs.getString(3));
+                        tabla.addCell(rs.getString(4));
+                        tabla.addCell(rs.getString(5));
+                        tabla.addCell(rs.getString(6));
+                        tabla.addCell(rs.getString(7));
+                    } while (rs.next());
+                    documento.add(tabla);
+                }
+
+            } catch (SQLException e) {
+                System.out.println("Error 4 en: " + e);
+            }
+            documento.close();
+            
+            JOptionPane.showMessageDialog(null, "Informe creado");
+
+        } catch (DocumentException e) {
+            System.out.println("Error 1 en: " + e);
+        } catch (FileNotFoundException ex) {
+            System.out.println("Error 2 en: " + ex);
+        } catch (IOException ex) {
+            System.out.println("Error 3 en: " + ex);
+        }
+    }
+    
+    public void InformeCaja() {
+        Document documento = new Document();
+        //cargar la fecha actual
+        Date date = new Date();
+        fechaActual = new SimpleDateFormat("yyyy/MM/dd").format(date);
+        //cambiar el formato de la fecha de / a _
+        String fechaNueva = "";
+        for (int i = 0; i < fechaActual.length(); i++) {
+            if (fechaActual.charAt(i) == '/') {
+                fechaNueva = fechaActual.replace("/", "_");
+            }
+        }
+        String nombreArchivo = fechaNueva + "-Informe_Caja.pdf";
+        try {
+            File desktop = FileSystemView.getFileSystemView().getHomeDirectory();
+            PdfWriter.getInstance(documento, new FileOutputStream(new File(desktop, nombreArchivo)));
+//            Image header = Image.getInstance("src/img/header1.jpg");
+//            header.scaleToFit(650, 1000);
+//            header.setAlignment(Chunk.ALIGN_CENTER);
+            //formato al texto
+            Paragraph parrafo = new Paragraph();
+            parrafo.setAlignment(Paragraph.ALIGN_CENTER);
+            parrafo.setFont(FontFactory.getFont("Tahoma", 18, Font.BOLD, BaseColor.DARK_GRAY));
+            parrafo.add("\nInforme de Caja \n\n");
+
+            documento.open();
+            //agregamos los datos
+//            documento.add(header);
+            documento.add(parrafo);
+
+            PdfPTable tabla = new PdfPTable(7);
+            tabla.addCell("Caja N°");
+            tabla.addCell("apertura");
+            tabla.addCell("cierre");
+            tabla.addCell("monto inicial");
+            tabla.addCell("monto final");
+            tabla.addCell("usuario apertura");
+            tabla.addCell("usuario cierre");
+
+            try {
+                Connection cn = Conexion.conectar();
+                PreparedStatement pst = cn.prepareStatement(
+                        "select * from tb_caja ORDER BY id DESC LIMIT 1;");
+                ResultSet rs = pst.executeQuery();
+                if (rs.next()) {
+                    do {
+                        tabla.addCell(rs.getString(1));
+                        tabla.addCell(rs.getString(2));
+                        tabla.addCell(rs.getString(3));
+                        tabla.addCell(rs.getString(4));
+                        tabla.addCell(rs.getString(5));
+                        tabla.addCell(rs.getString(6));
+                        tabla.addCell(rs.getString(7));
+                    } while (rs.next());
+                    documento.add(tabla);
+                }
+
+            } catch (SQLException e) {
+                System.out.println("Error 4 en: " + e);
+            }
+            documento.close();
+            
+            JOptionPane.showMessageDialog(null, "Informe creado");
+
+        } catch (DocumentException e) {
+            System.out.println("Error 1 en: " + e);
+        } catch (FileNotFoundException ex) {
+            System.out.println("Error 2 en: " + ex);
+        } catch (IOException ex) {
+            System.out.println("Error 3 en: " + ex);
+        }
+    }
+    
+    
+    
 
 }

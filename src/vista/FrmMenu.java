@@ -5,24 +5,27 @@
 package vista;
 
 import controlador.Ctrl_Caja;
+import controlador.Ctrl_UsuarioLogueado;
 import controlador.Informes;
 import java.awt.Dimension;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.swing.JDesktopPane;
+import javax.swing.JOptionPane;
 import modelo.Caja;
+import modelo.DatosSesion;
+import modelo.Usuario;
+import static vista.FrmMenuAdmin.jDesktopPane_menu;
 
 /**
  *
  * @author cesar
  */
 public class FrmMenu extends javax.swing.JFrame {
-    
-    
+
     public static JDesktopPane jDesktopPane_menu;
-    
-    
-    
+    Ctrl_Caja controlCaja = new Ctrl_Caja();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmMenu.class.getName());
 
     /**
@@ -30,19 +33,20 @@ public class FrmMenu extends javax.swing.JFrame {
      */
     public FrmMenu() {
         initComponents();
-        this.setSize(new Dimension(1200,700));
+        this.setSize(new Dimension(1200, 700));
         this.setExtendedState(FrmMenu.MAXIMIZED_BOTH);
         this.setLocationRelativeTo(null);
         this.setTitle("Sistema de Ventas");
         this.setLayout(null);
         jDesktopPane_menu = new JDesktopPane();
-        
+
         int ancho = java.awt.Toolkit.getDefaultToolkit().getScreenSize().width;
         int alto = java.awt.Toolkit.getDefaultToolkit().getScreenSize().height;
-        FrmMenu.jDesktopPane_menu.setBounds(0, 0, ancho, (alto-110));
+        FrmMenu.jDesktopPane_menu.setBounds(0, 0, ancho, (alto - 110));
         this.add(jDesktopPane_menu);
-        
-        
+
+        int id = DatosSesion.idUsuarioLogueado;
+
     }
 
     /**
@@ -65,6 +69,8 @@ public class FrmMenu extends javax.swing.JFrame {
         jMenu10 = new javax.swing.JMenu();
         btn_aperturaCaja = new javax.swing.JMenuItem();
         btn_cierreCaja = new javax.swing.JMenuItem();
+        btnIngresoDinero = new javax.swing.JMenuItem();
+        btnEgresoDinero = new javax.swing.JMenuItem();
         jMenu8 = new javax.swing.JMenu();
         btn_cerrarSesion = new javax.swing.JMenuItem();
 
@@ -154,6 +160,26 @@ public class FrmMenu extends javax.swing.JFrame {
         });
         jMenu10.add(btn_cierreCaja);
 
+        btnIngresoDinero.setFont(new java.awt.Font("Liberation Mono", 0, 14)); // NOI18N
+        btnIngresoDinero.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/anadir.png"))); // NOI18N
+        btnIngresoDinero.setText("Ingreso de Dinero");
+        btnIngresoDinero.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresoDineroActionPerformed(evt);
+            }
+        });
+        jMenu10.add(btnIngresoDinero);
+
+        btnEgresoDinero.setFont(new java.awt.Font("Liberation Mono", 0, 14)); // NOI18N
+        btnEgresoDinero.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/configuraciones.png"))); // NOI18N
+        btnEgresoDinero.setText("Egreso de Dinero");
+        btnEgresoDinero.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEgresoDineroActionPerformed(evt);
+            }
+        });
+        jMenu10.add(btnEgresoDinero);
+
         jMenuBar1.add(jMenu10);
 
         jMenu8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/cerrar-sesion.png"))); // NOI18N
@@ -181,69 +207,73 @@ public class FrmMenu extends javax.swing.JFrame {
 
     private void btn_cerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cerrarSesionActionPerformed
         salirSistema();
-        
-        
+
+
     }//GEN-LAST:event_btn_cerrarSesionActionPerformed
 
     private void btn_nuevoClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_nuevoClienteActionPerformed
         InterNuevoCliente interCliente = new InterNuevoCliente();
         jDesktopPane_menu.add(interCliente);
-        interCliente.setVisible(true);  
+        interCliente.setVisible(true);
     }//GEN-LAST:event_btn_nuevoClienteActionPerformed
 
     private void btn_gestionarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_gestionarClienteActionPerformed
         InterGestionarClientes interGestionCliente = new InterGestionarClientes();
         jDesktopPane_menu.add(interGestionCliente);
-        interGestionCliente.setVisible(true);  
+        interGestionCliente.setVisible(true);
     }//GEN-LAST:event_btn_gestionarClienteActionPerformed
 
     private void btn_nuevaVentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_nuevaVentaActionPerformed
         InterNuevaVenta interVenta = new InterNuevaVenta();
         jDesktopPane_menu.add(interVenta);
-        interVenta.setVisible(true);  
+        interVenta.setVisible(true);
     }//GEN-LAST:event_btn_nuevaVentaActionPerformed
 
     private void btn_gestionarVentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_gestionarVentasActionPerformed
         InterGestionarVentas interGestionVenta = new InterGestionarVentas();
         jDesktopPane_menu.add(interGestionVenta);
-        interGestionVenta.setVisible(true);  
+        interGestionVenta.setVisible(true);
     }//GEN-LAST:event_btn_gestionarVentasActionPerformed
 
     private void btn_aperturaCajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_aperturaCajaActionPerformed
-        Caja caja = new Caja();
-        Ctrl_Caja controladorCaja = new Ctrl_Caja();
-        
-        String fechaHoraActual = "";
-        Date date = new Date();
-        fechaHoraActual = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(date);
-
-        
-        caja.setFecha_apertura(fechaHoraActual);
-        caja.setMonto_inicial(0);
-        caja.setFecha_cierre(null);
-        caja.setMonto_final(0);
-        caja.setObservaciones("Caja Abierta");
-        caja.setUsuario_id(4);
-        caja.setEstado(1);
-        
-        controladorCaja.guardar(caja);
+        if (!controlCaja.estadoCaja()) {
+            InterAbrirCaja iac = new InterAbrirCaja();
+            jDesktopPane_menu.add(iac);
+            iac.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "La caja ya está abierta");
+        }
     }//GEN-LAST:event_btn_aperturaCajaActionPerformed
 
     private void btn_cierreCajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cierreCajaActionPerformed
-        Caja caja = new Caja();
-        Ctrl_Caja controladorCaja = new Ctrl_Caja();
-        
-        String fechaHoraActual = "";
-        Date date = new Date();
-        fechaHoraActual = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(date);
-        
-        caja.setMonto_final(1);
-        caja.setFecha_cierre(fechaHoraActual);
-        caja.setObservaciones("Caja cerrada");
-        caja.setEstado(0);
-        
-        controladorCaja.actualizar(caja);
+        if (controlCaja.estadoCaja()) {
+            InterCerrarCaja icc = new InterCerrarCaja();
+            jDesktopPane_menu.add(icc);
+            icc.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "La caja está cerrada");
+        }
     }//GEN-LAST:event_btn_cierreCajaActionPerformed
+
+    private void btnIngresoDineroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresoDineroActionPerformed
+        if (controlCaja.estadoCaja()) {
+            InterIngresoDinero iid = new InterIngresoDinero();
+            jDesktopPane_menu.add(iid);
+            iid.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "Debe abrir la caja para ingresar dinero");
+        }
+    }//GEN-LAST:event_btnIngresoDineroActionPerformed
+
+    private void btnEgresoDineroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEgresoDineroActionPerformed
+        if (controlCaja.estadoCaja()) {
+            InterEgresoDinero ied = new InterEgresoDinero();
+            jDesktopPane_menu.add(ied);
+            ied.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "Debe abrir la caja para egresar dinero");
+        }
+    }//GEN-LAST:event_btnEgresoDineroActionPerformed
 
     /**
      * @param args the command line arguments
@@ -269,10 +299,11 @@ public class FrmMenu extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FrmMenu().setVisible(true));
     }
-    
-    
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem btnEgresoDinero;
+    private javax.swing.JMenuItem btnIngresoDinero;
     private javax.swing.JMenuItem btn_aperturaCaja;
     private javax.swing.JMenuItem btn_cerrarSesion;
     private javax.swing.JMenuItem btn_cierreCaja;
@@ -288,9 +319,7 @@ public class FrmMenu extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem14;
     // End of variables declaration//GEN-END:variables
 
-
     //
-    
     private void salirSistema() {
         System.exit(0);
     }

@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import conexion.Conexion;
 import java.sql.PreparedStatement;
 import javax.swing.JOptionPane;
+import modelo.DatosSesion;
 import modelo.Usuario;
 
 /**
@@ -73,12 +74,14 @@ public class Ctrl_Usuario {
     public boolean loginUser(Usuario objeto) {
         boolean respuesta = false;
         Connection cn = Conexion.conectar();
-        String sql = "select  usuario, password from tb_usuario where usuario = '" + objeto.getUsuario() + "' and password = '" + objeto.getPassword() + "'";
+        String sql = "select idUsuario, usuario, password from tb_usuario where usuario = '" + objeto.getUsuario() + "' and password = '" + objeto.getPassword() + "'";
+
         Statement st;
         try {
             st = cn.createStatement();
             ResultSet rs = st.executeQuery(sql);
             while (rs.next()) {
+                DatosSesion.idUsuarioLogueado = rs.getInt("idUsuario");
                 respuesta = true;
             }
         } catch (SQLException e) {
@@ -91,13 +94,14 @@ public class Ctrl_Usuario {
     public boolean loginAdmin(Usuario objeto) {
         boolean respuesta = false;
         Connection cn = Conexion.conectar();
-        String sql = "select  usuario, password from tb_usuario where usuario = '" + objeto.getUsuario() + "' and password = '" + objeto.getPassword() + "'";
+        String sql = "select idUsuario, usuario, password from tb_usuario where usuario = '" + objeto.getUsuario() + "' and password = '" + objeto.getPassword() + "'";
         Statement st;
         try {
             st = cn.createStatement();
             ResultSet rs = st.executeQuery(sql);
             while (rs.next()) {
                 if("admin".equals(objeto.getUsuario())){
+                    DatosSesion.idUsuarioLogueado = rs.getInt("idUsuario");
                     respuesta = true;
                 }
             }

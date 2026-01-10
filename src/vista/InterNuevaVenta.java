@@ -1,10 +1,14 @@
 package vista;
 
 import conexion.Conexion;
+import controlador.Ctrl_Producto;
 import controlador.Ctrl_RegistrarVenta;
 import controlador.VentaPDF;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import static java.awt.image.ImageObserver.WIDTH;
+import java.io.ByteArrayInputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,14 +17,24 @@ import java.sql.Statement;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import javax.print.Doc;
+import javax.print.DocFlavor;
+import javax.print.DocPrintJob;
+import javax.print.PrintService;
+import javax.print.PrintServiceLookup;
+import javax.print.SimpleDoc;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import modelo.CabeceraVenta;
 import modelo.DetalleVenta;
+import modelo.Producto;
 
 public class InterNuevaVenta extends javax.swing.JInternalFrame {
+
+    int item = 0;
+    double totalVenta = 0;
 
     //Modelo de los datos
     private DefaultTableModel modeloDatosProductos;
@@ -49,12 +63,24 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
     private double totalPagarGeneral = 0.0;
     //fin de variables de calculos globales
 
+    private String fechaActual = "";
+
     private int auxIdDetalle = 1;//id del detalle de venta
+
+    Ctrl_Producto ctrlProducto = new Ctrl_Producto();
 
     public InterNuevaVenta() {
         initComponents();
         this.setSize(new Dimension(800, 600));
-        this.setTitle("Facturacion");
+        this.setTitle("Nueva Venta");
+        txt_CodigoProducto.requestFocusInWindow();
+
+        txt_CodigoProducto.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                procesarCodigo();
+            }
+        });
 
         //Cargar lo Clientes en la vista - cargar productos
         this.CargarComboClientes();
@@ -164,7 +190,7 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Facturación");
+        jLabel1.setText("Nueva Venta");
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 0, -1, -1));
 
         jLabel2.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
@@ -188,6 +214,11 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
         getContentPane().add(jComboBox_producto, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 40, 170, -1));
 
         txt_CodigoProducto.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        txt_CodigoProducto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txt_CodigoProductoActionPerformed(evt);
+            }
+        });
         getContentPane().add(txt_CodigoProducto, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 80, 150, -1));
 
         txt_cantidad.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -200,7 +231,7 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
                 jButton_busca_clienteActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton_busca_cliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 40, 80, -1));
+        getContentPane().add(jButton_busca_cliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 40, 90, -1));
 
         jButton_añadir_producto.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         jButton_añadir_producto.setText("Añadir Productos");
@@ -242,66 +273,74 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel5.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Subtotal:");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 80, -1));
 
         jLabel6.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(0, 0, 0));
         jLabel6.setText("Descuento:");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 90, -1));
 
         jLabel7.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
         jLabel7.setText("Iva:");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, -1, -1));
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 40, -1));
 
         jLabel8.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("Total a pagar:");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, -1, -1));
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 110, -1));
 
         jLabel9.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Efectivo:");
-        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, -1, -1));
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 70, -1));
 
         jLabel10.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
         jLabel10.setText("Cambio:");
-        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, -1));
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 70, -1));
 
         txt_subtotal.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txt_subtotal.setEnabled(false);
-        jPanel2.add(txt_subtotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 20, 120, -1));
+        jPanel2.add(txt_subtotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 20, 130, -1));
 
         txt_descuento.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txt_descuento.setEnabled(false);
-        jPanel2.add(txt_descuento, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 120, -1));
+        jPanel2.add(txt_descuento, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, 130, -1));
 
         txt_iva.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txt_iva.setEnabled(false);
-        jPanel2.add(txt_iva, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 80, 120, -1));
+        jPanel2.add(txt_iva, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 80, 130, -1));
 
         txt_total_pagar.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txt_total_pagar.setEnabled(false);
-        jPanel2.add(txt_total_pagar, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 110, 120, -1));
+        jPanel2.add(txt_total_pagar, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 110, 130, -1));
 
         txt_efectivo.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        jPanel2.add(txt_efectivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 150, 120, -1));
+        jPanel2.add(txt_efectivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 150, 130, -1));
 
         txt_cambio.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txt_cambio.setEnabled(false);
-        jPanel2.add(txt_cambio, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 180, 120, -1));
+        jPanel2.add(txt_cambio, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 180, 130, -1));
 
         jButton_calcular_cambio.setBackground(new java.awt.Color(51, 255, 255));
         jButton_calcular_cambio.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jButton_calcular_cambio.setForeground(new java.awt.Color(0, 0, 0));
         jButton_calcular_cambio.setText("Calcular Cambio");
         jButton_calcular_cambio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton_calcular_cambioActionPerformed(evt);
             }
         });
-        jPanel2.add(jButton_calcular_cambio, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 150, 130, 50));
+        jPanel2.add(jButton_calcular_cambio, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 150, 150, 50));
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 330, 380, 210));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 330, 470, 210));
 
         jButton_RegistrarVenta.setBackground(new java.awt.Color(51, 255, 255));
         jButton_RegistrarVenta.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jButton_RegistrarVenta.setForeground(new java.awt.Color(0, 0, 0));
         jButton_RegistrarVenta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/impresora.png"))); // NOI18N
         jButton_RegistrarVenta.setText("Registrar Venta");
         jButton_RegistrarVenta.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
@@ -311,7 +350,7 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
                 jButton_RegistrarVentaActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton_RegistrarVenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 350, 170, 100));
+        getContentPane().add(jButton_RegistrarVenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 370, 170, 100));
 
         txt_cliente_buscar2.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         getContentPane().add(txt_cliente_buscar2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 40, 150, -1));
@@ -350,8 +389,6 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
 
     private void jButton_añadir_productoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_añadir_productoActionPerformed
 
-        
-        
         //validar que seleccione un producto
         if (txt_CodigoProducto.getText().equals("")) {
             JOptionPane.showMessageDialog(null, "Seleccione un producto");
@@ -466,6 +503,8 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
 
     private void jButton_RegistrarVentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton_RegistrarVentaActionPerformed
 
+        imprimirTicket();
+        
         CabeceraVenta cabeceraVenta = new CabeceraVenta();
         DetalleVenta detalleVenta = new DetalleVenta();
         Ctrl_RegistrarVenta controlVenta = new Ctrl_RegistrarVenta();
@@ -488,7 +527,7 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
 
                 if (controlVenta.guardar(cabeceraVenta)) {
                     JOptionPane.showMessageDialog(null, "¡Venta Registrada!");
-                    
+
                     //Generar la factura de venta
                     VentaPDF pdf = new VentaPDF();
                     pdf.DatosCliente(idCliente);
@@ -540,6 +579,15 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
         }
 
     }//GEN-LAST:event_jButton_RegistrarVentaActionPerformed
+
+    private void txt_CodigoProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_CodigoProductoActionPerformed
+        txt_CodigoProducto.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                procesarCodigo();
+            }
+        });
+    }//GEN-LAST:event_txt_CodigoProductoActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -666,7 +714,7 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
             System.out.println("Error al obtener datos del producto, " + e);
         }
     }
-    
+
 //    private void DatosDelProducto() {
 //        try {
 //            String sql = "select * from tb_producto where idProducto = '" + txt_codigoProducto.getText().trim() + "'";
@@ -786,7 +834,7 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
             PreparedStatement consulta = cn.prepareStatement("update tb_producto set cantidad=? where idProducto = '" + idProducto + "'");
             int cantidadNueva = cantidadProductosBaseDeDatos - cantidad;
             consulta.setInt(1, cantidadNueva);
-            if(consulta.executeUpdate() > 0){
+            if (consulta.executeUpdate() > 0) {
                 //System.out.println("Todo bien");
             }
             cn.close();
@@ -794,4 +842,128 @@ public class InterNuevaVenta extends javax.swing.JInternalFrame {
             System.out.println("Error al restar cantidad 2, " + e);
         }
     }
+
+    private void procesarCodigo() {
+        String codigo = txt_CodigoProducto.getText().trim();
+        if (codigo.isEmpty()) {
+            return;
+        }
+        Producto p = ctrlProducto.buscarPorCodigo(codigo);
+        if (p == null) {
+            JOptionPane.showMessageDialog(this, "Producto no encontrado");
+        } else {
+            agregarProductoATabla(p);
+        }
+        txt_CodigoProducto.setText("");
+        txt_CodigoProducto.requestFocusInWindow();
+    }
+
+    private void agregarProductoATabla(Producto p) {
+
+        DefaultTableModel modelo = (DefaultTableModel) jTable_productos.getModel();
+
+        double cantidad = 1;
+
+        double precio = p.getPrecio();
+        double subtotal = cantidad * precio;
+
+        double descuento = 0;   // por ahora fijo
+        double iva = subtotal * 0.21;
+        double totalPagar = subtotal - descuento + iva;
+
+        item++;
+
+        modelo.addRow(new Object[]{
+            item,
+            p.getNombre(),
+            cantidad,
+            precio,
+            String.format("%.2f", subtotal),
+            String.format("%.2f", descuento),
+            String.format("%.2f", iva),
+            String.format("%.2f", totalPagar),
+            "Eliminar"
+        });
+
+        calcularTotalVenta();
+    }
+
+    private void calcularTotalVenta() {
+
+        totalVenta = 0;
+
+        for (int i = 0; i < jTable_productos.getRowCount(); i++) {
+            totalVenta += Double.parseDouble(jTable_productos.getValueAt(i, 7).toString());
+        }
+
+        txt_total_pagar.setText(String.format("%.2f", totalVenta));
+    }
+
+    public void imprimirTicket() {
+        //cargar la fecha actual
+        Date date = new Date();
+        fechaActual = new SimpleDateFormat("yyyy/MM/dd").format(date);
+        //cambiar el formato de la fecha de / a _
+        String fechaNueva = "";
+        for (int i = 0; i < fechaActual.length(); i++) {
+            if (fechaActual.charAt(i) == '/') {
+                fechaNueva = fechaActual.replace("/", "_");
+            }
+        }
+        try {
+
+            PrintService impresora = PrintServiceLookup.lookupDefaultPrintService();
+
+            DocPrintJob job = impresora.createPrintJob();
+
+            StringBuilder ticket = new StringBuilder();
+
+            ticket.append("      SUPERMERCADO ABC\n");
+            ticket.append("   Cesar Lautaro Obregon\n");
+            ticket.append("   Tel: 3644524941\n");
+            ticket.append("--------------------------------\n");
+            ticket.append("Fecha: ").append(fechaActual).append("\n");
+            ticket.append("--------------------------------\n");
+            ticket.append("Cant  Producto     Total\n");
+
+            for (int i = 0; i < jTable_productos.getRowCount(); i++) {
+
+                String cant = jTable_productos.getValueAt(i, 2).toString();
+                String prod = jTable_productos.getValueAt(i, 1).toString();
+                String total = jTable_productos.getValueAt(i, 7).toString();
+
+                ticket.append(cant).append("  ")
+                        .append(prod.substring(0, Math.min(12, prod.length())))
+                        .append("   $").append(total).append("\n");
+            }
+
+            ticket.append("--------------------------------\n");
+            ticket.append("TOTAL: $ ").append(txt_total_pagar.getText()).append("\n\n");
+            ticket.append("   ¡GRACIAS POR SU COMPRA!\n\n\n");
+
+            // comando corte de papel
+            byte[] cortar = new byte[]{0x1D, 0x56, 0x41, 0x10};
+
+            byte[] datos = ticket.toString().getBytes("CP437");
+
+            Doc doc = new SimpleDoc(
+                    new ByteArrayInputStream(concatenar(datos, cortar)),
+                    DocFlavor.INPUT_STREAM.AUTOSENSE,
+                    null
+            );
+
+            job.print(doc, null);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private byte[] concatenar(byte[] a, byte[] b) {
+        byte[] c = new byte[a.length + b.length];
+        System.arraycopy(a, 0, c, 0, a.length);
+        System.arraycopy(b, 0, c, a.length, b.length);
+        return c;
+    }
+
 }
